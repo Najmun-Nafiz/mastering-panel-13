@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Backend\IncomeManagement;
+namespace App\Http\Controllers\API\Backend\IncomeManagement;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Backend\SMSModule;
+namespace App\Http\Controllers\API\Backend\SMSModule;
 
 use App\Http\Controllers\Controller;
 use Brian2694\Toastr\Facades\Toastr;

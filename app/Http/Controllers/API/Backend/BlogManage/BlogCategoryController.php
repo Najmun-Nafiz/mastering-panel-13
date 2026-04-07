@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Backend\BlogManage;
+namespace App\Http\Controllers\API\Backend\BlogManage;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
