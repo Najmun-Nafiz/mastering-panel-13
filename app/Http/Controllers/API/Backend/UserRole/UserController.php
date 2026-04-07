@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Backend\UserRole;
+namespace App\Http\Controllers\API\Backend\UserRole;
 
 use App\Http\Controllers\Controller;
 use Brian2694\Toastr\Facades\Toastr;

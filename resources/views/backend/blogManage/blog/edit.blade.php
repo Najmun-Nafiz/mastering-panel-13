@@ -79,7 +79,6 @@
                                             <div id="dropzone-block" class="custom-media-upload-block mt-3">
                                                 <span class="dropzone-label fw-bolder">Upload Photo</span>
                                             </div>
-                                            @endif
                                             <input class="custom-max-width-100" id="uploadImage1" type="file" name="photo"
                                                 onchange="PreviewImageFP('uploadImage1','uploadPreview1');" />
                                         </div>

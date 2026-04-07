@@ -308,23 +308,6 @@
                                                                         @enderror
                                                                     </div>
 
-                                                                    <div class="col-md-6 mb-3">
-                                                                        <div class="form-group custom-select2-form">
-                                                                            <label for="account_category_id{{$item->id}}">Account Category<span class=" text-danger">*</span> </label>
-
-                                                                            <select name="account_category_id" id="account_category_id{{$item->id}}"  class="form-select select2" required>
-                                                                                <option value="" selected disabled>Select Category</option>
-                                                                                @foreach (App\Models\AccountCategory::all() as $category)
-                                                                                <option value="{{  $category->id }}" {{ $item->account_category_id == $category->id ? 'selected' : '' }}>{{  $category->category_name}}</option>
-                                                                                @endforeach
-                                                                            </select>
-                                                                        </div>
-
-                                                                        @error('current_balance')
-                                                                        <span class=text-danger>{{$message}}</span>
-                                                                        @enderror
-                                                                    </div>
-
 
                                                                     <div class="col-md-6 mb-3">
                                                                         <div class="form-group">
@@ -504,23 +487,6 @@
                             </div>
 
                             @error('transfer_type')
-                            <span class=text-danger>{{$message}}</span>
-                            @enderror
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <div class="form-group custom-select2-form">
-                                <label for="account_category_id">Account Category<span class=" text-danger">*</span> </label>
-
-                                <select name="account_category_id" id="account_category_id"  class="form-select select2" required>
-                                    <option value="">Select Category</option>
-                                    @foreach (App\Models\AccountCategory::all() as $category)
-                                    <option value="{{  $category->id }}">{{  $category->category_name}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            @error('current_balance')
                             <span class=text-danger>{{$message}}</span>
                             @enderror
                         </div>

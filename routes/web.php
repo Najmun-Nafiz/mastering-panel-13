@@ -9,7 +9,6 @@ use App\Http\Controllers\Backend\UserRole\RoleController;
 use App\Http\Controllers\Backend\UserRole\UserController;
 use App\Http\Controllers\Backend\BlogManage\BlogCategoryController;
 use App\Http\Controllers\Backend\BlogManage\BlogController;
-use App\Http\Controllers\Backend\Account\AccountCategoryController;
 use App\Http\Controllers\Backend\Account\AccountController;
 use App\Http\Controllers\Backend\PackageManage\PackageCategoryController;
 use App\Http\Controllers\Backend\PackageManage\PackageController;
@@ -68,11 +67,6 @@ Route::group(['middleware' => ['auth']], function() {
 		Route::post('/admin/security/update', 				[App\Http\Controllers\Backend\ProfileController::class, 'adminSecurityUpdate'])->name('admin.security.update');
 
 		//For Account Controller Section...
-		//Account Category...
-		Route::resource('account-category', AccountCategoryController::class);
-		Route::get('account-category-active/{id}', 		[App\Http\Controllers\Backend\Account\AccountCategoryController::class, 'active'])->name('account-category-active');
-		Route::get('account-category-inactive/{id}', 	[App\Http\Controllers\Backend\Account\AccountCategoryController::class, 'inactive'])->name('account-category-inactive');
-		Route::get('account-category-delete/{id}', 		[App\Http\Controllers\Backend\Account\AccountCategoryController::class, 'destroy'])->name('account-category-delete');
 		//Account...
 		Route::resource('account', AccountController::class);
 		Route::get('account-delete/{id}', 				[App\Http\Controllers\Backend\Account\AccountController::class, 'destroy'])->name('account-delete');
@@ -165,7 +159,7 @@ Route::group(['middleware' => ['auth']], function() {
 		//Expense Receipt
 		Route::resource('expense-receipt', ExpenseReceiptController::class);
 		Route::post('get-all-expense-with-category-id', 	[App\Http\Controllers\Backend\ExpenseManagement\ExpenseReceiptController::class, 'getExpenseWithCategory'])->name('get-all-expense-with-category-id');
-		Route::post('expense-receipt-update', 				[App\Http\Controllers\Backend\ExpenseManagement\ExpenseReceiptController::class, 'update'])->name('expense-receipt.update');
+		Route::post('expense-receipt-update', 				[App\Http\Controllers\Backend\ExpenseManagement\ExpenseReceiptController::class, 'update'])->name('expense-receipt-update');
 		Route::get('expense-receipt-delete-all/{id}', 		[App\Http\Controllers\Backend\ExpenseManagement\ExpenseReceiptController::class, 'deleteExpenseService'])->name('expense-receipt-delete-all');
 		Route::post('expense-receipt-delete', 				[App\Http\Controllers\Backend\ExpenseManagement\ExpenseReceiptController::class, 'removeExpenseService'])->name('expense-receipt-delete');
 		Route::post('save-all-expense-receipt', 			[App\Http\Controllers\Backend\ExpenseManagement\ExpenseReceiptController::class, 'saveAllExpenseReceipt'])->name('save-all-expense-receipt');
@@ -196,7 +190,7 @@ Route::group(['middleware' => ['auth']], function() {
 		//Income Receipt
 		Route::resource('income-receipt', IncomeReceiptController::class);
 		Route::post('get-all-income-with-category-id', 	[App\Http\Controllers\Backend\IncomeManagement\IncomeReceiptController::class, 'getIncomeWithCategory'])->name('get-all-income-with-category-id');
-		Route::post('income-receipt-update', 				[App\Http\Controllers\Backend\IncomeManagement\IncomeReceiptController::class, 'update'])->name('income-receipt.update');
+		Route::post('income-receipt-update', 				[App\Http\Controllers\Backend\IncomeManagement\IncomeReceiptController::class, 'update'])->name('income-receipt-update');
 		Route::post('income-receipt-delete', 				[App\Http\Controllers\Backend\IncomeManagement\IncomeReceiptController::class, 'removeIncomeService'])->name('income-receipt-delete');
 		Route::post('save-all-income-receipt', 			[App\Http\Controllers\Backend\IncomeManagement\IncomeReceiptController::class, 'saveAllIncomeReceipt'])->name('save-all-income-receipt');
 		Route::get('get-all-income-receipt/{id}', 			[App\Http\Controllers\Backend\IncomeManagement\IncomeReceiptController::class, 'getAllIncomeReceipt'])->name('get-all-income-receipt');

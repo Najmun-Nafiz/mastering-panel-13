@@ -45,11 +45,11 @@ class SMSDashboardController extends Controller
         $adminID = $userId;
         
         //To SMS balance data...
-        $userBalanceData = AdminPackageHistory::where('user_id', $userId)
+        $userBalanceData = AdminPackageHistory::where('user_id', $userId)->where('package_by', $userId)
             ->latest()
             ->paginate(10);
 
-        $userBalanceCount = AdminPackageHistory::where('user_id', $userId)->count();
+        $userBalanceCount = AdminPackageHistory::where('user_id', $userId)->where('package_by', $userId)->count();
 
         //To get SMS counts...
         $totalSMSCount = AdminPackageHistory::where('user_id', $userSupId)->where('package_by', $userId)->sum('sms_qty');
@@ -139,18 +139,30 @@ class SMSDashboardController extends Controller
             'total_price' => 'required',
             'total_sms'=> 'required',
         ]);
-
+        
         //To fetch user id...
         $userId = CurrentUser::getOwnerId();
         $data = $request->all();
-        $data['status'] = false;
-        $data['user_id'] = $userId;
+        $data['status'] = 'active';
         $data['user_id'] = $request->user_id;
-        $data['total_sms'] = $request->total_sms;
-        $data['purchase_year'] = Carbon::now()->year;
-        $data['purchase_month'] = Carbon::now()->format('F');
-        $data['purchase_date'] = Carbon::parse($request->purchase_date)->format('Y-m-d');
-
+        $data['package_by'] = $userId;
+        $data['assigned_by'] = $userId;
+        $data['sms_qty'] = $request->total_sms;
+        $data['student_qty'] = $request->total_sms;
+        $startDate = Carbon::parse($request->purchase_date); 
+        $data['start_date'] = $startDate->format('Y-m-d');
+        $data['end_date'] = $startDate->copy()->addDays(365)->format('Y-m-d');
+        
+        $newPackage = AdminPackage::create([
+            'user_id'           => $request->user_id,
+            'package_by'        => $userId,
+            'start_date'        => $startDate->format('Y-m-d'),
+            'end_date'          => $startDate->copy()->addDays(365)->format('Y-m-d'),
+            'sms_remaining'     => $request->total_sms,
+            'student_remaining' => $request->total_sms,
+            'status'            => 'active',
+        ]);
+        
         if(AdminPackageHistory::create($data)){
             if ($request->expectsJson()) {
                 return response()->json([

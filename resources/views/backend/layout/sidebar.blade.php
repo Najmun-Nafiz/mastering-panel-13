@@ -39,7 +39,7 @@
         </li>
 
         
-        {{-- <div class="small-screen navbar-display">
+        <div class="small-screen navbar-display">
             @if(Auth::user()->can('account-list'))
             <li class="dropdown">
                 <a href="javascript:void(0)" data-bs-target="#homeSubmenu0" data-bs-toggle="collapse" aria-expanded="false"
@@ -70,7 +70,7 @@
                 </ul>
             </li>
             @endif
-        </div> --}}
+        </div>
 
         @if(Auth::user()->role == 'superadmin')
         <div class="small-screen navbar-display">
@@ -128,7 +128,6 @@
         </div>
         @endif
 
-        {{-- @if(Auth::user()->role != 'superadmin')
         <div class="small-screen navbar-display">
             @if(Auth::user()->can('notice-sms-list') || Auth::user()->can('sms-template-list') || Auth::user()->can('sms-count-view-access'))
             <li class="dropdown">
@@ -156,7 +155,6 @@
                     " id="sidebar_collapse_20">
                    
                     @if(Auth::user()->can('sms-count-view-access'))
-                    @if(Auth::user()->role != 'superadmin')
                     <li class="ms-2
                         {{ request()->is('sms-dashboard') ? 'custom-sidebar-submenu-active' : '' }}
                         ">
@@ -164,10 +162,8 @@
                             SMS Dashboard</a>
                     </li>
                     @endif
-                    @endif
 
                     @if(Auth::user()->can('sms-template-list'))
-                    @if(Auth::user()->role != 'superadmin')
                     <li class="ms-2
                         {{ request()->is('sms-template') ? 'custom-sidebar-submenu-active' : '' }}
                         ">
@@ -175,10 +171,8 @@
                             SMS Template</a>
                     </li>
                     @endif
-                    @endif
 
                     @if(Auth::user()->can('notice-sms-list'))
-                    @if(Auth::user()->role != 'superadmin')
                     <li class="ms-2
                         {{ request()->is('notice-sms') ? 'custom-sidebar-submenu-active' : '' }}
                         ">
@@ -186,13 +180,11 @@
                             Notice SMS</a>
                     </li>
                     @endif
-                    @endif
 
                 </ul>
             </li>
             @endif
         </div>
-        @endif
 
         <div class="small-screen navbar-display">
             @if(Auth::user()->can('notice-sms-list') || Auth::user()->can('sms-template-list') || Auth::user()->can('sms-count-view-access'))
@@ -617,7 +609,7 @@
                 </ul>
             </li>
             @endif
-        </div> --}}
+        </div>
         
         <div class="small-screen navbar-display">
             @if(Auth::user()->can('user-list') || Auth::user()->can('role-list')

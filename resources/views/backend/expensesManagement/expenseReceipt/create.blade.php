@@ -431,7 +431,7 @@
         var payee_id = $("#payee_id"+id).val();
         var expense_amount = $("#expense_amount"+id).val();
         var expense_details = $("#expense_details"+id).val();
-        var url = "{{ route('expense-receipt.update') }}";
+        var url = "{{ route('expense-receipt-update') }}";
         if(expense_receipt_id != ''){
             $.ajaxSetup({
                 headers: {

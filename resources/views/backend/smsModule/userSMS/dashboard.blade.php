@@ -120,7 +120,8 @@
         </div>
     </div>
     
-    {{-- <div class="col-md-12 mb-4">
+    @if(Auth::user()->role == 'superadmin')
+    <div class="col-md-12 mb-4">
         <div class="table_wrapper py-1 card">
             <h4 class="my-3 px-3"><span>SMS Recharge History</span></h4>
             <div class="row my-2 aggregate-section-div">
@@ -132,13 +133,11 @@
                             </p>
                         </div>
                         <div class="d-sm-block">
-                            @if(Auth::user()->can('user-sms-create'))
                             <a href="javascript:void(0)"
                                 class="btn btn-success rounded-0 d-flex gap-1 align-items-center px-2 border-0"
                                 data-bs-toggle="modal" data-bs-target="#addUserSMS">
                                 <i class="fa fa-plus"></i>
                                 <span class="">New SMS Recharge</span></a>
-                            @endif
                         </div>
                     </div>
                 </div>
@@ -197,10 +196,10 @@
                                 </td>
         
                                 <td>
-                                    @if($item->status == 1)
+                                    @if($item->status == 'active')
                                     <span class="badge bg-success">Confirmed</span>
-                                    @elseif($item->status == 2)
-                                    <span class="badge bg-danger">Rejected</span>
+                                    @elseif($item->status == 'expired')
+                                    <span class="badge bg-danger">Expired</span>
                                     @else
                                     <span class="badge bg-warning">Pending</span>
                                     @endif
@@ -236,7 +235,8 @@
                 @endif
             </div>
         </div>
-    </div> --}}
+    </div>
+    @endif
 
     <div class="col-md-12 mb-4">
         <h4 class="mb-3"><span>SMS Reports</span></h4>
@@ -286,7 +286,7 @@
             </div>
             <form action="{{ route('sms-dashboard.store') }}" method="post" enctype="multipart/form-data">
                 @csrf
-                <input type="hidden" name="owner_id" value="{{$adminID}}">
+                <input type="hidden" name="user_id" value="{{$adminID}}">
                 <div class="modal-body p-0">
                     <div class="row px-4 my-4">
 

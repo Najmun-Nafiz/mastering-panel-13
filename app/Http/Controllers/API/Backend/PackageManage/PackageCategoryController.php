@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Backend\PackageManage;
+namespace App\Http\Controllers\API\Backend\PackageManage;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

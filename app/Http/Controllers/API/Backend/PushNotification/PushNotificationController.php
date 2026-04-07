@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Backend\PushNotification;
+namespace App\Http\Controllers\API\Backend\PushNotification;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
