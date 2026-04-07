@@ -11,12 +11,17 @@ class Blog extends Model
     use HasFactory;
 
     protected $fillable = [
-        'blog_category_id', 'title' , 'photo', 'post' , 'solid_post','status'
+        'user_id', 'blog_category_id', 'title' , 'photo', 'post' , 'solid_post','status'
     ];
 
     protected function serializeDate(DateTimeInterface $date)
     {
         return $date->format('d-m-Y H:i:s');
+    }
+
+    public function userData()
+    {
+        return $this->belongsTo(User::class,'user_id');
     }
 
     public function blogCategoryData()

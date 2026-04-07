@@ -424,7 +424,7 @@
         var receiver_id = $("#receiver_id"+id).val();
         var income_amount = $("#income_amount"+id).val();
         var income_details = $("#income_details"+id).val();
-        var url = "{{ route('income-receipt.update') }}";
+        var url = "{{ route('income-receipt-update') }}";
         if(income_receipt_id != ''){
             $.ajaxSetup({
                 headers: {

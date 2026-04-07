@@ -41,7 +41,7 @@ class PushNotificationController extends Controller
         $pushNotificationCount = PushNotification::where('user_id', $userId)->where('sending_date', '!=', null)->orderBy('id','desc')->count();
         $smsTemplateMData = SMSTemplate::orderBy('id','DESC')->where('user_id', $userId)->get();
         if(Auth::user()->role == 'superadmin'){
-            $roleData = Role::whereNotIn('name', ['superadmin'])->get();
+            $roleData = Role::whereNotIn('name', ['superadmin'])->where('admin_id', $userIdFCU)->get();
         }elseif(Auth::user()->role == 'admin'){
             $roleData = Role::whereNotIn('name', ['superadmin','admin'])->where('admin_id', $userIdFCU)->get();
         }else{

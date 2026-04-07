@@ -75,7 +75,9 @@ class BlogController extends Controller
             return redirect()->route('error.accessDenied');
         }
 
-        $blogCategoryData = BlogCategory::orderBy('category_name','asc')->where('status',true)->get();
+        //To get current user...
+        $userId = CurrentUser::getOwnerId();
+        $blogCategoryData = BlogCategory::orderBy('category_name','asc')->where('user_id', $userId)->where('status', true)->get();
 
         return view('backend.blogManage.blog.create', compact('blogCategoryData'));
     }
@@ -207,9 +209,10 @@ class BlogController extends Controller
             return redirect()->route('error.accessDenied');
         }
 
-        //To get photo gallery & single blog data...
+        //To get current user...
+        $userId = CurrentUser::getOwnerId();
         $singleBlogData = Blog::find($id);
-        $blogCategoryData = BlogCategory::orderBy('category_name','asc')->where('status',true)->get();
+        $blogCategoryData = BlogCategory::orderBy('category_name','asc')->where('user_id', $userId)->where('status', true)->get();
 
         return view('backend.blogManage.blog.edit' , compact('singleBlogData','blogCategoryData'));
      }
@@ -239,7 +242,7 @@ class BlogController extends Controller
             'title'=> 'required',
             'blog_category_id'=> 'required',
             'post'=> 'required',
-            'photo' => 'required|mimes:jpg,jpeg,png,gif,svg,webp',
+            'photo' => 'nullable|mimes:jpg,jpeg,png,gif,svg,webp',
         ]);
 
         //To fetch userId..
@@ -269,7 +272,7 @@ class BlogController extends Controller
             }
 
             Toastr::success('Blog updated successfully.', 'Success', ["progressbar" => true]);
-            return redirect()->back();
+            return redirect()->route('blog.index');
         }else{
             if ($request->expectsJson()) {
                 return response()->json([

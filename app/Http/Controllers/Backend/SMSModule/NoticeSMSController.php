@@ -49,7 +49,7 @@ class NoticeSMSController extends Controller
         $noticeSMSCount = NoticeSMS::orderBy('id','DESC')->where('user_id', $userId)->count();
         $smsTemplateMData = SMSTemplate::orderBy('id','DESC')->where('user_id', $userId)->get();
         if(Auth::user()->role == 'superadmin'){
-            $roleData = Role::whereNotIn('name', ['superadmin'])->get();
+            $roleData = Role::whereNotIn('name', ['superadmin'])->where('admin_id', $userIdFCU)->get();
         }elseif(Auth::user()->role == 'admin'){
             $roleData = Role::whereNotIn('name', ['superadmin','admin'])->where('admin_id', $userIdFCU)->get();
         }else{
@@ -123,7 +123,7 @@ class NoticeSMSController extends Controller
         //To get single role data...
         $singleRoleData = Role::where('id', $request->role_id)->first();
         $userData = collect();
-        $userData = User::where('role', $singleRoleData->name)->where('admin_id', $userId)->where('status', true)->get();
+        $userData = User::where('role', $singleRoleData->display_name)->where('admin_id', $userId)->where('status', true)->get();
         $userData = $userData->unique('id')->values();
 
         //To get admin sms balance...
@@ -154,7 +154,7 @@ class NoticeSMSController extends Controller
             Toastr::error($message, 'Error', ["progressbar" => true]);
             return redirect()->back();
         }
-
+     
         dispatch(new SendBulkNoticeSMSJob(
             $userData,
             $title,

@@ -5,13 +5,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\ProfileController;
 use App\Http\Controllers\API\Backend\SupportTicket\SupportTicketController;
-use App\Http\Controllers\Backend\Setting\SettingController;
-use App\Http\Controllers\Backend\Account\AccountCategoryController;
-use App\Http\Controllers\Backend\Account\AccountController;
-use App\Http\Controllers\Backend\BlogManage\BlogCategoryController;
-use App\Http\Controllers\Backend\BlogManage\BlogController;
-use App\Http\Controllers\Backend\UserRole\UserController;
-use App\Http\Controllers\Backend\UserRole\RoleController;
+use App\Http\Controllers\API\Backend\Setting\SettingController;
+use App\Http\Controllers\API\Backend\Account\AccountCategoryController;
+use App\Http\Controllers\API\Backend\Account\AccountController;
+use App\Http\Controllers\API\Backend\BlogManage\BlogCategoryController;
+use App\Http\Controllers\API\Backend\BlogManage\BlogController;
+use App\Http\Controllers\API\Backend\UserRole\UserController;
+use App\Http\Controllers\API\Backend\UserRole\RoleController;
 
 Route::group([], function () {
 
@@ -25,7 +25,7 @@ Route::group([], function () {
     Route::post('/resend-otp',      [AuthController::class, 'resendOtp'])->name('resend-otp');
     Route::get('check-otp',         [AuthController::class, 'checkOTP'])->name('check-otp');
 
-    Route::group(['middleware' => 'auth:api'], function () {
+    Route::middleware('auth:api')->name('api.')->group(function () {
         // Logout route
         Route::get('logout',                                [AuthController::class, 'logout'])->name('logout');
         Route::get('admin-dashboard', 	                    [App\Http\Controllers\API\Backend\AdminController::class, 'adminDashboard'])->name('admin-dashboard');
